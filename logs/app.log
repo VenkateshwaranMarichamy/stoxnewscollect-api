@@ -1,0 +1,600 @@
+2026-05-02 17:27:38 | ERROR | app.api.routes | Failed to ingest URL: https://www.moneycontrol.com/news/business/markets/stocks-to-watch-today-vedanta-larsen-and-toubro-indian-hume-pipe-bajaj-finance-schaeffler-india-motilal-oswal-navin-flourine-iifl-finance-in-focus-on-30-april-13903878.html
+Traceback (most recent call last):
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/sqlalchemy/engine/default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.UndefinedTable: relation "news_staging" does not exist
+LINE 2: FROM news_staging 
+             ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/app/api/routes.py", line 22, in ingest
+    row, is_duplicate = ingest_news_url(db=db, url=str(request.url))
+                        ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/app/services/ingestion.py", line 14, in ingest_news_url
+    existing = db.scalar(select(NewsStaging).where(NewsStaging.url == url))
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 2399, in scalar
+    return self._execute_internal(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        **kw,
+        ^^^^^
+    )
+    ^
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 2249, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<4 lines>...
+        conn,
+        ^^^^^
+    )
+    ^
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/sqlalchemy/orm/context.py", line 306, in orm_execute_statement
+    result = conn.execute(
+        statement, params or {}, execution_options=execution_options
+    )
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1419, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/sqlalchemy/sql/elements.py", line 527, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1641, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<8 lines>...
+        cache_hit=cache_hit,
+    )
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1846, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1986, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 2363, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/sqlalchemy/engine/default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedTable) relation "news_staging" does not exist
+LINE 2: FROM news_staging 
+             ^
+
+[SQL: SELECT news_staging.id, news_staging.url, news_staging.source, news_staging.title, news_staging.published_date, news_staging.content, news_staging.raw_html, news_staging.extracted_stocks, news_staging.created_at 
+FROM news_staging 
+WHERE news_staging.url = %(url_1)s]
+[parameters: {'url_1': 'https://www.moneycontrol.com/news/business/markets/stocks-to-watch-today-vedanta-larsen-and-toubro-indian-hume-pipe-bajaj-finance-schaeffler-india-motilal-oswal-navin-flourine-iifl-finance-in-focus-on-30-april-13903878.html'}]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2026-05-02 17:30:19 | ERROR | app.api.routes | Failed to ingest URL: https://www.moneycontrol.com/news/business/markets/stocks-to-watch-today-vedanta-larsen-and-toubro-indian-hume-pipe-bajaj-finance-schaeffler-india-motilal-oswal-navin-flourine-iifl-finance-in-focus-on-30-april-13903878.html
+Traceback (most recent call last):
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/sqlalchemy/engine/default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.UndefinedTable: relation "public.news_staging" does not exist
+LINE 2: FROM public.news_staging 
+             ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/app/api/routes.py", line 22, in ingest
+    row, is_duplicate = ingest_news_url(db=db, url=str(request.url))
+                        ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/app/services/ingestion.py", line 14, in ingest_news_url
+    existing = db.scalar(select(NewsStaging).where(NewsStaging.url == url))
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 2399, in scalar
+    return self._execute_internal(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        **kw,
+        ^^^^^
+    )
+    ^
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 2249, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<4 lines>...
+        conn,
+        ^^^^^
+    )
+    ^
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/sqlalchemy/orm/context.py", line 306, in orm_execute_statement
+    result = conn.execute(
+        statement, params or {}, execution_options=execution_options
+    )
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1419, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/sqlalchemy/sql/elements.py", line 527, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1641, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<8 lines>...
+        cache_hit=cache_hit,
+    )
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1846, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1986, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 2363, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/sqlalchemy/engine/default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedTable) relation "public.news_staging" does not exist
+LINE 2: FROM public.news_staging 
+             ^
+
+[SQL: SELECT public.news_staging.id, public.news_staging.url, public.news_staging.source, public.news_staging.title, public.news_staging.published_date, public.news_staging.content, public.news_staging.raw_html, public.news_staging.extracted_stocks, public.news_staging.created_at 
+FROM public.news_staging 
+WHERE public.news_staging.url = %(url_1)s]
+[parameters: {'url_1': 'https://www.moneycontrol.com/news/business/markets/stocks-to-watch-today-vedanta-larsen-and-toubro-indian-hume-pipe-bajaj-finance-schaeffler-india-motilal-oswal-navin-flourine-iifl-finance-in-focus-on-30-april-13903878.html'}]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2026-05-02 17:34:06 | INFO | app.scraper.moneycontrol | Fetching Moneycontrol article: https://www.moneycontrol.com/news/business/markets/stocks-to-watch-today-vedanta-larsen-and-toubro-indian-hume-pipe-bajaj-finance-schaeffler-india-motilal-oswal-navin-flourine-iifl-finance-in-focus-on-30-april-13903878.html
+2026-05-02 17:34:07 | INFO | app.scraper.moneycontrol | Fetching Moneycontrol article: https://www.moneycontrol.com/news/business/markets/stocks-to-watch-today-vedanta-larsen-and-toubro-indian-hume-pipe-bajaj-finance-schaeffler-india-motilal-oswal-navin-flourine-iifl-finance-in-focus-on-30-april-13903878.html
+2026-05-02 17:34:09 | INFO | app.scraper.moneycontrol | Fetching Moneycontrol article: https://www.moneycontrol.com/news/business/markets/stocks-to-watch-today-vedanta-larsen-and-toubro-indian-hume-pipe-bajaj-finance-schaeffler-india-motilal-oswal-navin-flourine-iifl-finance-in-focus-on-30-april-13903878.html
+2026-05-02 17:34:09 | ERROR | app.api.routes | Failed to ingest URL: https://www.moneycontrol.com/news/business/markets/stocks-to-watch-today-vedanta-larsen-and-toubro-indian-hume-pipe-bajaj-finance-schaeffler-india-motilal-oswal-navin-flourine-iifl-finance-in-focus-on-30-april-13903878.html
+Traceback (most recent call last):
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 773, in urlopen
+    self._prepare_proxy(conn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 1042, in _prepare_proxy
+    conn.connect()
+    ~~~~~~~~~~~~^^
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/urllib3/connection.py", line 776, in connect
+    self._tunnel()
+    ~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.7/Frameworks/Python.framework/Versions/3.13/lib/python3.13/http/client.py", line 981, in _tunnel
+    raise OSError(f"Tunnel connection failed: {code} {message.strip()}")
+OSError: Tunnel connection failed: 403 Forbidden
+
+The above exception was the direct cause of the following exception:
+
+urllib3.exceptions.ProxyError: ('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden'))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/requests/adapters.py", line 645, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/urllib3/util/retry.py", line 535, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='www.moneycontrol.com', port=443): Max retries exceeded with url: /news/business/markets/stocks-to-watch-today-vedanta-larsen-and-toubro-indian-hume-pipe-bajaj-finance-schaeffler-india-motilal-oswal-navin-flourine-iifl-finance-in-focus-on-30-april-13903878.html (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden')))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/app/api/routes.py", line 22, in ingest
+    row, is_duplicate = ingest_news_url(db=db, url=str(request.url))
+                        ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/app/services/ingestion.py", line 19, in ingest_news_url
+    article = fetch_moneycontrol_article(url)
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/tenacity/__init__.py", line 331, in wrapped_f
+    return copy(f, *args, **kw)
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ~~~~~~~~~~~~~~~~~^^
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.7/Frameworks/Python.framework/Versions/3.13/lib/python3.13/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.7/Frameworks/Python.framework/Versions/3.13/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/app/scraper/moneycontrol.py", line 49, in fetch_moneycontrol_article
+    response = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=timeout)
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/requests/api.py", line 73, in get
+    return request("get", url, params=params, **kwargs)
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/requests/api.py", line 59, in request
+    return session.request(method=method, url=url, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/requests/sessions.py", line 592, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/requests/sessions.py", line 706, in send
+    r = adapter.send(request, **kwargs)
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/requests/adapters.py", line 672, in send
+    raise ProxyError(e, request=request)
+requests.exceptions.ProxyError: HTTPSConnectionPool(host='www.moneycontrol.com', port=443): Max retries exceeded with url: /news/business/markets/stocks-to-watch-today-vedanta-larsen-and-toubro-indian-hume-pipe-bajaj-finance-schaeffler-india-motilal-oswal-navin-flourine-iifl-finance-in-focus-on-30-april-13903878.html (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden')))
+2026-05-02 17:35:26 | INFO | app.scraper.moneycontrol | Fetching Moneycontrol article: https://www.moneycontrol.com/news/business/markets/stocks-to-watch-today-vedanta-larsen-and-toubro-indian-hume-pipe-bajaj-finance-schaeffler-india-motilal-oswal-navin-flourine-iifl-finance-in-focus-on-30-april-13903878.html
+2026-05-02 17:35:27 | INFO | app.scraper.moneycontrol | Fetching Moneycontrol article: https://www.moneycontrol.com/news/business/markets/stocks-to-watch-today-vedanta-larsen-and-toubro-indian-hume-pipe-bajaj-finance-schaeffler-india-motilal-oswal-navin-flourine-iifl-finance-in-focus-on-30-april-13903878.html
+2026-05-02 17:35:29 | INFO | app.scraper.moneycontrol | Fetching Moneycontrol article: https://www.moneycontrol.com/news/business/markets/stocks-to-watch-today-vedanta-larsen-and-toubro-indian-hume-pipe-bajaj-finance-schaeffler-india-motilal-oswal-navin-flourine-iifl-finance-in-focus-on-30-april-13903878.html
+2026-05-02 17:35:29 | ERROR | app.api.routes | Failed to ingest URL: https://www.moneycontrol.com/news/business/markets/stocks-to-watch-today-vedanta-larsen-and-toubro-indian-hume-pipe-bajaj-finance-schaeffler-india-motilal-oswal-navin-flourine-iifl-finance-in-focus-on-30-april-13903878.html
+Traceback (most recent call last):
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/urllib3/connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/urllib3/util/connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.7/Frameworks/Python.framework/Versions/3.13/lib/python3.13/socket.py", line 977, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno 8] nodename nor servname provided, or not known
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 488, in _make_request
+    raise new_e
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 464, in _make_request
+    self._validate_conn(conn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 1093, in _validate_conn
+    conn.connect()
+    ~~~~~~~~~~~~^^
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/urllib3/connection.py", line 759, in connect
+    self.sock = sock = self._new_conn()
+                       ~~~~~~~~~~~~~~^^
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/urllib3/connection.py", line 211, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='www.moneycontrol.com', port=443): Failed to resolve 'www.moneycontrol.com' ([Errno 8] nodename nor servname provided, or not known)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/requests/adapters.py", line 645, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/urllib3/util/retry.py", line 535, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='www.moneycontrol.com', port=443): Max retries exceeded with url: /news/business/markets/stocks-to-watch-today-vedanta-larsen-and-toubro-indian-hume-pipe-bajaj-finance-schaeffler-india-motilal-oswal-navin-flourine-iifl-finance-in-focus-on-30-april-13903878.html (Caused by NameResolutionError("HTTPSConnection(host='www.moneycontrol.com', port=443): Failed to resolve 'www.moneycontrol.com' ([Errno 8] nodename nor servname provided, or not known)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/app/api/routes.py", line 22, in ingest
+    row, is_duplicate = ingest_news_url(db=db, url=str(request.url))
+                        ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/app/services/ingestion.py", line 19, in ingest_news_url
+    article = fetch_moneycontrol_article(url)
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/tenacity/__init__.py", line 331, in wrapped_f
+    return copy(f, *args, **kw)
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ~~~~~~~~~~~~~~~~~^^
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.7/Frameworks/Python.framework/Versions/3.13/lib/python3.13/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.7/Frameworks/Python.framework/Versions/3.13/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/app/scraper/moneycontrol.py", line 55, in fetch_moneycontrol_article
+    response = session.get(url, headers={"User-Agent": USER_AGENT}, timeout=timeout)
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/requests/sessions.py", line 605, in get
+    return self.request("GET", url, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/requests/sessions.py", line 592, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/requests/sessions.py", line 706, in send
+    r = adapter.send(request, **kwargs)
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/requests/adapters.py", line 678, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='www.moneycontrol.com', port=443): Max retries exceeded with url: /news/business/markets/stocks-to-watch-today-vedanta-larsen-and-toubro-indian-hume-pipe-bajaj-finance-schaeffler-india-motilal-oswal-navin-flourine-iifl-finance-in-focus-on-30-april-13903878.html (Caused by NameResolutionError("HTTPSConnection(host='www.moneycontrol.com', port=443): Failed to resolve 'www.moneycontrol.com' ([Errno 8] nodename nor servname provided, or not known)"))
+2026-05-02 17:36:08 | ERROR | app.api.routes | Failed to ingest local file: /Users/ambikavenkat/.cursor/projects/Users-ambikavenkat-Documents-stox-workspace-stoxnewscollect-api/uploads/stocks-to-watch-today-vedanta-larsen-and-toubro-indian-hume-pipe-bajaj-finance-schaeffler-india-motilal-oswal-navin-flourine-iifl-finance-in-focus-on-30-april-13903878-0.html
+Traceback (most recent call last):
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/app/api/routes.py", line 54, in ingest_local_file
+    article = parse_moneycontrol_article(
+        request.source_url or f"file://{file_path}",
+        html,
+    )
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/app/scraper/moneycontrol.py", line 35, in parse_moneycontrol_article
+    raise ScrapeError("Unable to parse title or content from page.")
+app.scraper.moneycontrol.ScrapeError: Unable to parse title or content from page.
+2026-05-02 17:41:29 | INFO | app.services.ingestion | Duplicate URL detected, returning existing row: https://www.moneycontrol.com/news/business/markets/stocks-to-watch-today-vedanta-larsen-and-toubro-indian-hume-pipe-bajaj-finance-schaeffler-india-motilal-oswal-navin-flourine-iifl-finance-in-focus-on-30-april-13903878.html
+2026-05-02 17:45:34 | INFO | app.scraper.moneycontrol | Fetching Moneycontrol article: https://www.moneycontrol.com/news/business/markets/stocks-to-watch-today-vedanta-larsen-and-toubro-indian-hume-pipe-bajaj-finance-schaeffler-india-motilal-oswal-navin-flourine-iifl-finance-in-focus-on-30-april-13903878.html
+2026-05-02 17:45:35 | INFO | app.scraper.moneycontrol | Fetching Moneycontrol article: https://www.moneycontrol.com/news/business/markets/stocks-to-watch-today-vedanta-larsen-and-toubro-indian-hume-pipe-bajaj-finance-schaeffler-india-motilal-oswal-navin-flourine-iifl-finance-in-focus-on-30-april-13903878.html
+2026-05-02 17:45:37 | INFO | app.scraper.moneycontrol | Fetching Moneycontrol article: https://www.moneycontrol.com/news/business/markets/stocks-to-watch-today-vedanta-larsen-and-toubro-indian-hume-pipe-bajaj-finance-schaeffler-india-motilal-oswal-navin-flourine-iifl-finance-in-focus-on-30-april-13903878.html
+2026-05-02 17:45:37 | ERROR | app.api.routes | Failed to ingest URL: https://www.moneycontrol.com/news/business/markets/stocks-to-watch-today-vedanta-larsen-and-toubro-indian-hume-pipe-bajaj-finance-schaeffler-india-motilal-oswal-navin-flourine-iifl-finance-in-focus-on-30-april-13903878.html
+Traceback (most recent call last):
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/urllib3/connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/urllib3/util/connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.7/Frameworks/Python.framework/Versions/3.13/lib/python3.13/socket.py", line 977, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno 8] nodename nor servname provided, or not known
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 488, in _make_request
+    raise new_e
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 464, in _make_request
+    self._validate_conn(conn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 1093, in _validate_conn
+    conn.connect()
+    ~~~~~~~~~~~~^^
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/urllib3/connection.py", line 759, in connect
+    self.sock = sock = self._new_conn()
+                       ~~~~~~~~~~~~~~^^
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/urllib3/connection.py", line 211, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='www.moneycontrol.com', port=443): Failed to resolve 'www.moneycontrol.com' ([Errno 8] nodename nor servname provided, or not known)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/requests/adapters.py", line 645, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/urllib3/util/retry.py", line 535, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='www.moneycontrol.com', port=443): Max retries exceeded with url: /news/business/markets/stocks-to-watch-today-vedanta-larsen-and-toubro-indian-hume-pipe-bajaj-finance-schaeffler-india-motilal-oswal-navin-flourine-iifl-finance-in-focus-on-30-april-13903878.html (Caused by NameResolutionError("HTTPSConnection(host='www.moneycontrol.com', port=443): Failed to resolve 'www.moneycontrol.com' ([Errno 8] nodename nor servname provided, or not known)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/app/api/routes.py", line 24, in ingest
+    row, is_duplicate = ingest_news_url(db=db, url=str(request.url))
+                        ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/app/services/ingestion.py", line 19, in ingest_news_url
+    article = fetch_moneycontrol_article(url)
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/tenacity/__init__.py", line 331, in wrapped_f
+    return copy(f, *args, **kw)
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ~~~~~~~~~~~~~~~~~^^
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.7/Frameworks/Python.framework/Versions/3.13/lib/python3.13/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.7/Frameworks/Python.framework/Versions/3.13/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/app/scraper/moneycontrol.py", line 59, in fetch_moneycontrol_article
+    response = session.get(url, headers={"User-Agent": USER_AGENT}, timeout=timeout)
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/requests/sessions.py", line 605, in get
+    return self.request("GET", url, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/requests/sessions.py", line 592, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/requests/sessions.py", line 706, in send
+    r = adapter.send(request, **kwargs)
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/requests/adapters.py", line 678, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='www.moneycontrol.com', port=443): Max retries exceeded with url: /news/business/markets/stocks-to-watch-today-vedanta-larsen-and-toubro-indian-hume-pipe-bajaj-finance-schaeffler-india-motilal-oswal-navin-flourine-iifl-finance-in-focus-on-30-april-13903878.html (Caused by NameResolutionError("HTTPSConnection(host='www.moneycontrol.com', port=443): Failed to resolve 'www.moneycontrol.com' ([Errno 8] nodename nor servname provided, or not known)"))
+2026-05-02 17:47:42 | INFO | app.scraper.moneycontrol | Fetching Moneycontrol article: https://www.moneycontrol.com/news/business/markets/stocks-to-watch-today-vedanta-larsen-and-toubro-indian-hume-pipe-bajaj-finance-schaeffler-india-motilal-oswal-navin-flourine-iifl-finance-in-focus-on-30-april-13903878.html
+2026-05-02 17:47:43 | INFO | app.scraper.moneycontrol | Fetching Moneycontrol article: https://www.moneycontrol.com/news/business/markets/stocks-to-watch-today-vedanta-larsen-and-toubro-indian-hume-pipe-bajaj-finance-schaeffler-india-motilal-oswal-navin-flourine-iifl-finance-in-focus-on-30-april-13903878.html
+2026-05-02 17:47:45 | INFO | app.scraper.moneycontrol | Fetching Moneycontrol article: https://www.moneycontrol.com/news/business/markets/stocks-to-watch-today-vedanta-larsen-and-toubro-indian-hume-pipe-bajaj-finance-schaeffler-india-motilal-oswal-navin-flourine-iifl-finance-in-focus-on-30-april-13903878.html
+2026-05-02 17:47:45 | ERROR | app.api.routes | Failed to ingest URL: https://www.moneycontrol.com/news/business/markets/stocks-to-watch-today-vedanta-larsen-and-toubro-indian-hume-pipe-bajaj-finance-schaeffler-india-motilal-oswal-navin-flourine-iifl-finance-in-focus-on-30-april-13903878.html
+Traceback (most recent call last):
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/urllib3/connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/urllib3/util/connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.7/Frameworks/Python.framework/Versions/3.13/lib/python3.13/socket.py", line 977, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno 8] nodename nor servname provided, or not known
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 488, in _make_request
+    raise new_e
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 464, in _make_request
+    self._validate_conn(conn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 1093, in _validate_conn
+    conn.connect()
+    ~~~~~~~~~~~~^^
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/urllib3/connection.py", line 759, in connect
+    self.sock = sock = self._new_conn()
+                       ~~~~~~~~~~~~~~^^
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/urllib3/connection.py", line 211, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='www.moneycontrol.com', port=443): Failed to resolve 'www.moneycontrol.com' ([Errno 8] nodename nor servname provided, or not known)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/requests/adapters.py", line 645, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/urllib3/util/retry.py", line 535, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='www.moneycontrol.com', port=443): Max retries exceeded with url: /news/business/markets/stocks-to-watch-today-vedanta-larsen-and-toubro-indian-hume-pipe-bajaj-finance-schaeffler-india-motilal-oswal-navin-flourine-iifl-finance-in-focus-on-30-april-13903878.html (Caused by NameResolutionError("HTTPSConnection(host='www.moneycontrol.com', port=443): Failed to resolve 'www.moneycontrol.com' ([Errno 8] nodename nor servname provided, or not known)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/app/api/routes.py", line 24, in ingest
+    row, is_duplicate = ingest_news_url(db=db, url=str(request.url))
+                        ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/app/services/ingestion.py", line 19, in ingest_news_url
+    article = fetch_moneycontrol_article(url)
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/tenacity/__init__.py", line 331, in wrapped_f
+    return copy(f, *args, **kw)
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ~~~~~~~~~~~~~~~~~^^
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.7/Frameworks/Python.framework/Versions/3.13/lib/python3.13/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.7/Frameworks/Python.framework/Versions/3.13/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/app/scraper/moneycontrol.py", line 59, in fetch_moneycontrol_article
+    response = session.get(url, headers={"User-Agent": USER_AGENT}, timeout=timeout)
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/requests/sessions.py", line 605, in get
+    return self.request("GET", url, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/requests/sessions.py", line 592, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/requests/sessions.py", line 706, in send
+    r = adapter.send(request, **kwargs)
+  File "/Users/ambikavenkat/Documents/stox_workspace/stoxnewscollect-api/.venv/lib/python3.13/site-packages/requests/adapters.py", line 678, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='www.moneycontrol.com', port=443): Max retries exceeded with url: /news/business/markets/stocks-to-watch-today-vedanta-larsen-and-toubro-indian-hume-pipe-bajaj-finance-schaeffler-india-motilal-oswal-navin-flourine-iifl-finance-in-focus-on-30-april-13903878.html (Caused by NameResolutionError("HTTPSConnection(host='www.moneycontrol.com', port=443): Failed to resolve 'www.moneycontrol.com' ([Errno 8] nodename nor servname provided, or not known)"))
+2026-05-02 17:55:29 | INFO | app.scraper.moneycontrol | Fetching Moneycontrol article: https://www.moneycontrol.com/news/business/markets/stocks-to-watch-today-vedanta-larsen-and-toubro-indian-hume-pipe-bajaj-finance-schaeffler-india-motilal-oswal-navin-flourine-iifl-finance-in-focus-on-30-april-13903878.html
+2026-05-02 22:43:38 | INFO | app.scraper.moneycontrol | Fetching Moneycontrol article: https://www.moneycontrol.com/news/business/markets/stocks-to-watch-today-vedanta-larsen-and-toubro-indian-hume-pipe-bajaj-finance-schaeffler-india-motilal-oswal-navin-flourine-iifl-finance-in-focus-on-30-april-13903878.html
